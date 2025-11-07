@@ -1,0 +1,27 @@
+- op: add
+  path: /spec/template/spec/volumes/-
+  value:
+    name: portal-branding
+    configMap:
+      name: harbor-portal-branding
+      items:
+        - key: setting.json
+          path: setting.json
+        - key: company-logo-white.png
+          path: company-logo-white.png
+
+- op: add
+  path: /spec/template/spec/containers/0/volumeMounts/-
+  value:
+    name: portal-branding
+    mountPath: /usr/share/nginx/html/setting.json
+    subPath: setting.json
+    readOnly: true
+
+- op: add
+  path: /spec/template/spec/containers/0/volumeMounts/-
+  value:
+    name: portal-branding
+    mountPath: /usr/share/nginx/html/images/company-logo-white.png
+    subPath: company-logo-white.png
+    readOnly: true
